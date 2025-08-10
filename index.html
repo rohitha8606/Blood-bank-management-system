@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blood Bank Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Blood Bank Management System</h1>
+
+    <section class="donation-form">
+      <h2>Donate Blood</h2>
+      <form id="donationForm" enctype="multipart/form-data">
+        <label for="name">Donor Name:</label>
+        <input type="text" id="name" required />
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" required />
+
+        <label for="contact">Contact:</label>
+        <input type="tel" id="contact" pattern="[0-9]{10}" placeholder="10-digit number" required />
+
+        <label for="address">Address:</label>
+        <textarea id="address" rows="3" required></textarea>
+
+        <label for="bloodGroup">Blood Group:</label>
+        <select id="bloodGroup" required>
+          <option value="">Select</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+        </select>
+
+        <label for="units">Units (in ml):</label>
+        <input type="number" id="units" min="50" step="50" required />
+
+        <label for="image">Upload Image:</label>
+        <input type="file" id="image" accept="image/*" required />
+
+        <button type="submit">Donate</button>
+      </form>
+    </section>
+
+    <section class="blood-stock">
+      <h2>Blood Stock</h2>
+      <table id="stockTable">
+        <thead>
+          <tr>
+            <th>Blood Group</th>
+            <th>Units (ml)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Stock rows inserted by JS -->
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
